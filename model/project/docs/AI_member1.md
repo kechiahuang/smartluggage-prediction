@@ -1,43 +1,76 @@
-# 組員一：AI 協作與自主開發紀錄
-專題：智慧行李重量預測系統
+# 組員一｜AI 協作與開發日誌：資料工程與 AI Agent
 
-- 負責組員：待填姓名
-- 開發日期：2026/12/11–12/12（依本次提供的程式與測試檔案）
-- AI：ChatGPT；實際模型、操作者及付費/API 情形待組員核對原始紀錄。
-- 本文件依 2026/12/17 提供的 project.zip、先前對話摘錄及三位組員分工整理。引文為取得的實際摘錄或測試輸出；其餘為事後技術說明，不冒充逐字對話。不單憑檔案存在判定個人作者。
+專題：智慧行李重量預測系統與超重風險分析
+組別：第四組
+負責組員：盧泱勻
+使用工具：ChatGPT、Excel、RStudio、R、ggplot2
+AI 使用方案：ChatGPT Plus（付費訂閱）
+開發日期：2026/12/2–12/12；補充查核：2026/12/17。
+
+紀錄方式：依專題開發流程整理 AI 協作、程式設計、統計推理、人工決策及測試結果。原始提問以引文呈現，其餘為開發摘要與技術說明。
+
+分工範圍：工作 1–7（資料蒐集、資料品質、資料字典、AI Skill、正常／異常測試、R 探索性分析、期末成果入口網頁）。R 統計量提供組員二建模使用；最終網站與共同成果由全組交叉審查。
 
 ## A01｜資料蒐集與 Excel 資料庫建立
 
-### 任務及設計
-建立分表資料庫，供資料驗證、氣候分類、攜帶規則與統計模擬使用。實際工作簿為 `luggage_Data.xlsx`，包含：
+### Define / Plan：資料庫規劃
+開發需求是根據目的地、季節、天數、行李箱尺寸及購物程度預測重量。資料依用途分表，物品資料保留代表重量與上下限，供後續機率模型使用。
 
-| 工作表 | 有效資料列 | 主要欄位 |
+### AI 協作對話（2026/12/11）
+
+組員：
+> 睡衣不用，內衣褲放一類
+
+ChatGPT：
+> 那就刪除睡衣，並將內衣、內褲合併為「內衣褲」
+
+### Review / Code：分類調整與建表
+物品分類由組員提出修改，合併內衣褲為一組、刪除睡衣類別。資料依不同功能分表，避免將所有重量與季節資訊混在同一張表。
+
+### 設計推理：為什麼不使用一張表？
+若把每個城市、季節、物品重量與攜帶數量放在一張表，同一件物品的重量會重複出現，修改時可能造成資料不一致。分表後，可將固定的物品重量與依氣候變動的攜帶規則分開，再用 Item 欄位連接。目的地以國家、城市、季節辨識，行李箱以尺寸辨識，購物以程度辨識。這樣重量參數與推薦數量可以分別更新。
+
+例如「內衣褲」已合併為一組，必須同時在 Item_Weight 與 Packing_Rule 保持相同名稱；僅修改其中一張表會使後續合併漏掉物品。這是分類決策與程式資料整合的直接關聯。本次核對：兩張表各有19個不同物品名稱，集合完全相同；40 筆目的地資料的國家、城市、季節組合皆唯一。另核對 Country + Season 亦唯一；目前各國僅一個城市，若日後增加城市，模型查詢鍵亦須加入 City。
+
+最終的 Excel 資料結構：
+
+| 工作表 | 有效筆數 | 內容 |
 |---|---:|---|
-| Item_Weight | 19 | ID、Category、Item、Weight_g、Min_g、Max_g、Unit |
-| Luggage | 5 | ID、Size_inch、Weight_g、Min_g、Max_g |
-| Destination | 40 | Country、City、Season、Temperature_C、Climate、Source |
-| Packing_Rule | 19 | Item、Hot、Warm、Cool、Cold、Rule |
-| Shopping | 4 | Shopping_Level、Min_g、Mode_g、Max_g |
+| Item_Weight | 19 | 物品名稱、分類、重量、上下限及數量單位 |
+| Luggage | 5 | 行李箱尺寸、空箱代表重量及上下限 |
+| Destination | 40 | 國家、城市、季節、氣溫、氣候與來源 |
+| Packing_Rule | 19 | 各氣候下的攜帶倍率及天數規則 |
+| Shopping | 4 | 購物程度及三角分配參數 |
 
-列數不含表頭與空白格式列。將不同用途的資料分開儲存，透過 Item 名稱、目的地與季節、行李箱尺寸及購物程度取得對應資訊。
+### Test / Reflect：檢查與限制
+確認最終試算表含「內衣褲」（組）而無睡衣項目；有效筆數不含表頭或空白格式列。重量皆採公克，後續換算成公斤。單靠欄位完整不能證明參數代表真實旅客。
 
-### AI 協作原始摘錄（2026/12/11）
-組員：「睡衣不用，內衣褲放一類」
+### 成果與資料來源
 
-AI：「那就刪除睡衣，並將內衣、內褲合併為『內衣褲』」
+- 資料蒐集者：盧泱勻。
+- 物品重量蒐集日期：2026/12/10。
+- 物品重量來源：自行實測；重量上下限若為估計值，應與實測代表重量區分。
+- 行李箱重量：參考品牌官方產品尺寸與重量資料（實際引用型號、網址及上下限設定待核對）。
+- 氣候資料來源：見 A03。
+- 成果：`luggage_Data.xlsx`。
 
-### 人工決策及成果
-此對話證明組員曾主動修改物品分類。工作簿確實包含「內衣褲」，單位為組，且沒有睡衣項目；物品重量以公克記錄。代表重量與上下限提供後續三角分配的參數。其他資料的蒐集日期、實際來源及人工修改版本需由組員補證。
-
-證據：`luggage_Data.xlsx`，及上述原始對話摘錄。
+---
 
 ## A02｜資料清理、前處理及品質驗證
 
-### 實作與 AI 協作
-透過 R 的 readxl 讀取五張工作表。實際驗證程式為 `skills/luggage-validation/validate.R`，可接受命令列檔名，並以 required_columns、check_numeric、check_missing、check_result 等函數檢查資料。
+### Define / Plan：如何避免錯誤資料進入模型
+資料必須先通過必要欄位、數值型態、缺失值及重量邏輯等檢查。另須確認氣候分類、物品名對應、攜帶規則及唯一鍵。
 
-以下為現有程式的重量檢查片段（不代表可辨識的個人逐行作者）：
+討論摘要：把資料品質檢查寫成 R 程式，每次更新 Excel 後都可重新使用；當出現錯誤時，回報異常資料而不是繼續預測。此段非逐字 Prompt，原始完整問答待核對。
 
+### 設計推理：先寫出正確條件，再找反例
+正常物品必須同時滿足 Min_g > 0、Min_g ≤ Weight_g、Weight_g ≤ Max_g。要找出錯誤資料，應將正常條件取否定，任一條件不成立便列為異常：
+- Min_g ≤ 0，或 Min_g > Weight_g，或 Weight_g > Max_g。
+- 另加入 is.na()，避免缺失值使數值比較結果不確定。
+
+不能直接用 AND 串接錯誤條件，因為一筆資料只要違反其中一項就應攔下。此邏輯可先由人工寫成不等式，再請 AI 審查 R 語法及邊界情況。
+
+### Review / Code：重量檢查設計
 ```r
 item_error <- subset(item,
                      is.na(Min_g) |
@@ -48,15 +81,26 @@ item_error <- subset(item,
                        Weight_g > Max_g)
 ```
 
-設計理由：用 OR 條件辨識任何一種違規情況；最小重量必須大於零，且不得高於代表重量，代表重量不得高於最大重量。
 
-### 真實除錯證據
-異常測試副本 `tests/luggage_error.xlsx` 中，ID=1 的夏天衣服 Weight_g=210、Min_g=500、Max_g=350；正常資料庫相同物品為 210、100、350。保留獨立副本可在不破壞正式資料的前提下測試錯誤。
+### Test：輸入異常案例
+另存 `tests/luggage_error.xlsx` 進行測試。ID=1 的夏天衣服：
 
-早期 `tests/test02_error_v3.txt` 雖顯示「最終結果：FAIL」，卻顯示「七項資料邏輯檢查全部通過。」此矛盾已於 `tests/test02_error_v4.txt` 與最終版本修正為「請修正錯誤資料後重新檢查。」
+| 版本 | Min_g | Weight_g | Max_g |
+|---|---:|---:|---:|
+| 正常資料 | 100 | 210 | 350 |
+| 異常測試資料 | 500 | 210 | 350 |
 
-現有修正版程式：
+預期：異常資料應 FAIL，而且須指出錯誤列。實際結果：程式確實找出 ID=1，但早期 v3 仍輸出矛盾的通過提示。
 
+### Reflect：修正總結邏輯
+`test02_error_v3.txt` 的輸出：
+> 最終結果：FAIL
+>
+> 七項資料邏輯檢查全部通過。
+
+保存輸出顯示異常列已被找到，但最終報告提示矛盾。可能是成功提示未依整體檢查結果控制；修改前程式未保存完整版本，因此不據此認定唯一根因。以 all(results) 表示所有檢查都成立的邏輯 AND，將成功、失敗提示分別放進相對應的分支，避免兩種結論同時出現。
+
+程式改以總結果判斷提示文字：
 ```r
 if (all(results)) {
   cat("最終結果：PASS\n")
@@ -67,67 +111,153 @@ if (all(results)) {
 }
 ```
 
-這能使總結依七項邏輯檢查結果選擇正確訊息。現行程式的缺失值檢查區塊重複，仍可整理，但不影響已保存的 PASS/FAIL 判定。原始 AI 對話與修改操作者待核對。
+v4 及 final 輸出：
+> 最終結果：FAIL
+>
+> 請修正錯誤資料後重新檢查。
 
-## A03｜資料來源與資料字典
+改善效果：FAIL 不再顯示全部通過。程式仍有重複的必要欄位缺失值檢查，可於整理版本時移除重複段落。
 
-### 現有資料與欄位說明
-Destination 的 Source 欄實際包含 JMA、ERA5、Meteo-France SIM、NOAA GSOD 等名稱。這些是工作簿中的來源標記，不代表已核實每筆來源或授權。其餘重量與攜帶規則須區分量測、參考或自行假設。
+成果／證據：`skills/luggage-validation/validate.R`、`tests/luggage_error.xlsx`、`tests/test02_error_v3.txt`、`tests/test02_error_v4.txt`、`tests/test02_error_final.txt`。
+修正前後的輸出可由上述測試檔案核對；原始 AI 對話、修改者及 commit 待確認。
 
-| 欄位 | 說明 | 單位/型態 |
+---
+
+## A03｜資料來源與資料字典整理
+
+### Define / Plan：統一資料欄位
+資料字典用來確保 R 與 Python 對欄位、重量單位及規則的理解一致。Destination 的 Source 欄記載 JMA、ERA5、Meteo-France SIM、NOAA GSOD；需另核對原始網址、下載日期及授權，不將來源標記當成已核實的引用。
+
+### 設計說明
+| 欄位 | 定義 | 單位或編碼 |
 |---|---|---|
-| Weight_g | 代表重量（模型作為眾數參數） | g、數值 |
-| Min_g、Max_g | 最小與最大重量 | g、數值 |
-| Unit | 每件物品的數量單位 | 文字 |
-| Size_inch | 行李箱尺寸 | inch、數值 |
-| Temperature_C | 目的地季節氣溫 | °C、數值 |
-| Climate | 氣候分類 | 文字 |
-| Source | 氣溫來源標記 | 文字 |
-| Hot、Warm、Cool、Cold | 氣候對應攜帶數量倍率 | 0、1、2 |
-| Rule | 攜帶數量規則 | Daily、Half、Third、Fixed |
-| Mode_g | 購物重量的眾數參數 | g、數值 |
+| ID | 資料識別編號 | 整數 |
+| Category、Item | 物品分類、物品名稱 | 文字 |
+| Weight_g | 代表重量，模型採用為眾數 | g |
+| Min_g、Max_g | 重量上下限 | g |
+| Unit | 物品計量單位 | 件、組、雙等 |
+| Size_inch | 行李箱尺寸 | inch |
+| Country、City、Season | 國家、城市、旅遊季節 | 文字 |
+| Temperature_C | 季節代表氣溫 | °C |
+| Source | 氣候資料來源標記 | 文字 |
+| Climate | 氣候分類 | 炎熱、溫暖、涼爽、寒冷 |
+| Hot/Warm/Cool/Cold | 攜帶倍率 | 0、1、2 |
+| Rule | 數量規則 | Daily、Half、Third、Fixed |
+| Shopping_Level | 購物程度 | 文字 |
+| Mode_g | 購物重量眾數 | g |
 
-程式要求必要欄位不可缺失，物品名應唯一且兩張表一致；購物允許零重量。完整來源網址、下載日期、權利及參數設定依據仍應補齊。本次 ZIP 沒有獨立的 data_sources.md 或 data_dictionary.md。此節為依實際欄位整理的事後說明，非原始對話。
+### 氣候資料參考來源（2026/12/17 網址查核）
+
+- [JMA（日本氣象廳）](https://www.data.jma.go.jp/tcc/tcc/products/climate/)
+- [ERA5（ECMWF 氣候再分析）](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means)
+- [NOAA GSOD（全球地面氣象觀測）](https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC00516/html)
+- [Météo-France SIM（法國氣象資料）](https://www.data.gouv.fr/datasets/donnees-changement-climatique-sim-quotidienne)
+
+目前上述網址為參考入口，40 筆代表氣溫尚未逐筆與官方資料核對。資料期間、季節定義（尤其雪梨南半球季節）、下載紀錄及授權需另確認；購物參數及攜帶倍率屬模型設定。
+
+### 設計推理：資料單位及參數的差異
+Weight_g 是每個 Unit 的代表重量，不是該物品全部重量；總重量必須再乘以 Quantity。例如內衣褲的代表重量為130 g／組，攜帶3組則代表重量合計390 g。若字典只記「重量」，容易將單位重量誤作總重量。模擬中 Min_g、Weight_g、Max_g 分別表示最小值、眾數、最大值，Mode_g 對應購物重量的眾數，而不是期望值。
+    
+氣溫分類門檻及攜帶倍率屬模型規則，並非氣候學通用標準。明確記錄型態、單位與規則，可避免 R 與 Python 對同一欄位有不同解釋。
+
+### Review / Reflect：資料品質與限制
+氣溫資料、實際重量量測或參考值及模擬設定參數需區分。未取得資料不可直接填造；必要欄位的缺失值應警示或停止檢查。
+
+成果：上述欄位定義、資料來源與 Excel 的 Source 欄。獨立版 `data_sources.md`、`data_dictionary.md` 尚待確認。
+
+---
 
 ## A04｜AI Agent Skill 建立與應用
 
-實際文件：`skills/luggage-validation/SKILL.md`。其目的為確保 Excel 格式與邏輯符合後續運算需求。
+### Define / Plan：將重複驗證整理成技能
+每次更新重量資料時，都需要以相同規則檢查，因此將程序整理為可重用的 luggage-validation Skill，讓使用者或 AI 能依規範執行而非只根據文字判斷。
 
-文件明確列出輸入、輸出、九步驟流程、重量限制、氣候分類、名稱與攜帶規則及失敗處理。技能也限制不得捏造缺失資料、不得未經同意修改原始 Excel、未執行不得宣稱通過，並承認格式驗證不能證明重量或氣溫來源的真實性。
+### Code：Skill 文件與驗證規則
+實際 `skills/luggage-validation/SKILL.md` 定義五張資料表、輸入與輸出、九個步驟、檢查規則、限制、測試及執行方式。
 
-依 Skill 文件，在專案根目錄執行：
+氣候分類門檻為：
+- 炎熱：Temperature_C ≥ 25
+- 溫暖：18 ≤ Temperature_C < 25
+- 涼爽：10 ≤ Temperature_C < 18
+- 寒冷：Temperature_C < 10
+
+購物重量允許 0，物品與行李箱的最小重量需大於 0。
+
+### 設計推理：為什麼要把規則寫成 Skill？
+單次 AI 提示可能漏掉先前已訂好的規則；把規則和程式分離成 Skill 文件及驗證腳本，可在每次資料更新時依同一標準執行，並以實際輸出驗收。驗證範圍不能把物品規則直接套用到購物：不購物是合理的零重量，而一般物品不應有零或負的最小重量。
+
+氣候分類則應特別注意 10、18、25 度的邊界，使用由高至低的條件判斷，使每個溫度只對應一類。本次獨立核對工作簿40筆氣候資料，與程式的分類門檻一致；這只代表規則一致，不保證來源資料真實。
+
+### Review / Test：啟用及安全限制
+在專案根目錄執行：
 ```sh
-Rscript skills/luggage-validation/validate.R luggage_Data.xlsx
-Rscript skills/luggage-validation/validate.R tests/luggage_error.xlsx
+Rscript data/luggage-validation/validate.R data/luggage_Data.xlsx
+Rscript data/luggage-validation/validate.R data/tests/luggage_error.xlsx
 ```
-以上為對應現有檔案的重現指令，而非宣稱本次重新執行。
 
-原始建立 Skill 時的完整 Prompt 未取得。可用 Skill 文件、驗證程式、測試副本及實際輸出佐證成果；個別組員的 AI 啟用對話須另核對。
+Skill 規定先讀取技能說明，依實際輸出回報；不得自行捏造資料、未經同意修改原始 Excel 或未執行就宣告通過。資料邏輯正確不等同資料真實可靠。
+
+成果：`skills/luggage-validation/SKILL.md`、`skills/luggage-validation/validate.R`。兩次 R 程式測試證據見 A05。2026/12/17 ChatGPT 整理紀錄時重新讀取 Skill 規範及驗證腳本，並以 Python 獨立核對兩份工作簿（見 A05）；現行環境無 Rscript，不能以此次查核替代兩次實際 R Agent 啟用紀錄。
+
+---
 
 ## A05｜正常與異常資料驗證測試
 
-| 測試 | 輸入 | 預期 | 保存的實際結果 |
-|---|---|---|---|
-| T01 | luggage_Data.xlsx | PASS | tests/test01_normal_final.txt：PASS，七項邏輯檢查通過 |
-| T02 | tests/luggage_error.xlsx | FAIL | tests/test02_error_final.txt：FAIL，指出 ID=1 的重量異常 |
-| T03 | 異常資料的輸出提示 | FAIL 時不得宣告全數通過 | v3 有矛盾提示；v4、final 已改為修正後重查 |
+### Define / Plan：設計可查核的測試
+以正常工作簿為基準，另存錯誤測試副本，避免修改正式資料。預期正常資料通過，異常資料被攔截，且總結訊息應與結果一致。
 
-T01 的必要欄位、數值型態及缺失值檢查也通過；T02 的其他六項邏輯檢查仍通過，唯獨物品重量檢查失敗。
+### 設計推理：如何確定檢查器真的有效？
+只測試正常資料，無法區分程式真的有檢查，還是無條件輸出 PASS。將相同工作簿複製後只改變 ID=1 的 Min_g，可以控制其他資料不變，測試程式是否確實對重量違規反應。預期失敗的異常測試得到 FAIL 是測試成功，不代表整個專題失敗。
 
-T02 最終輸出摘錄：
+### Test：保存的執行結果
+
+| 編號 | 輸入 | 預期 | 實際 | 證據 |
+|---|---|---|---|---|
+| T01 | luggage_Data.xlsx | PASS | PASS | tests/test01_normal_final.txt |
+| T02 | tests/luggage_error.xlsx | FAIL | FAIL，指出 ID=1 | tests/test02_error_final.txt |
+| T03 | 異常資料的提示文字 | 不應顯示全部通過 | v3 錯誤，v4/final 已修正 | tests/test02_error_v3.txt、test02_error_v4.txt |
+
+正常測試結果：
+> 最終結果：PASS
+>
+> 七項資料邏輯檢查全部通過。
+
+異常測試結果：
 > 物品重量檢查 ：FAIL
 >
 > 最終結果：FAIL
 >
 > 請修正錯誤資料後重新檢查。
 
-測試檔名與內容相互印證，但本次是查閱已保存輸出，未重新執行 R。原始 AI 啟用過程、測試人員及原始對話需組員確認，不能將程式測試直接等同兩次已取得的 AI agent 對話。
+### Reflect：測試結論
+正常案例的七項邏輯檢查皆通過，異常案例只有物品重量檢查失敗，符合測試設定。提示文字的修正亦經保存的輸出證實。這些為當時留存的 R 測試紀錄；未重新執行 R，且不表示真實重量預測已驗證準確。
+
+### 補充獨立資料核對（2026/12/17）
+
+本次由 ChatGPT 協助以 Python 讀取 `project.zip` 中兩份 Excel，未修改原始資料。比對所有有效資料儲存格，確認正常與異常副本唯一差異為 Item_Weight 的 ID=1、Min_g 由 100 改為 500。
+
+| 核對項目 | 正常檔 | 異常檔 |
+|---|---|---|
+| 物品重量範圍 | 0 筆異常 | ID=1 異常 |
+| 行李箱與購物重量範圍 | 符合 | 符合 |
+| 40 筆氣候分類、物品名稱與攜帶規則 | 符合 | 符合 |
+| 唯一鍵（含 Country + Season） | 無重複 | 無重複 |
+
+這些結果與保存的 R 輸出一致，屬本次補充查核，不是重跑完整 R 程式或宣稱已完成兩次 AI Agent 啟用。
+
+---
 
 ## A06｜R 探索性資料分析與視覺化
 
-實際檔案為 `Analysis.R`，使用 readxl 讀取資料，計算重量的三角分配理論期望值、變異數及標準差，並使用 ggplot2 呈現物品重量分布及不確定性。
+### Define / Plan：觀察重量的不確定性
+不同物品的代表重量與重量變動範圍不同，不能僅以固定重量理解風險，因此整理各類物品的平均數、變異數及標準差，將分析結果提供給後續模型設計。
 
-實際程式片段：
+### 設計推理：從重量區間推導統計量
+只比較代表重量，無法看出兩件物品的重量變動程度。若以 a、m、b 分別表示下限、眾數、上限，採三角分配，理論期望值為 (a+m+b)/3，變異數為 (a²+m²+b²−am−ab−mb)/18。標準差再開根號，可維持原本的公克單位，因此比變異數更適合不同物品間的重量不確定性比較。
+
+以夏天衣服為例：a=100、m=210、b=350；理論期望值=220 g，變異數=(100²+210²+350²−100×210−100×350−210×350)/18=2,616.67 g²，標準差=51.15 g。代表重量210 g 不等於期望值220 g，顯示固定重量與機率模型的差異。
+
+### Code：統計分析
 ```r
 item$Mean_g <- (item$Min_g +
                   item$Weight_g +
@@ -135,33 +265,75 @@ item$Mean_g <- (item$Min_g +
 item$SD_g <- sqrt(item$Var_g2)
 ```
 
-例如夏天衣服最小重量為100 g、代表重量210 g、最大重量350 g，因此理論平均數為 (100+210+350)/3 = 220 g；與 `output/item_statistics.csv` 一致，理論標準差約51.15 g。
+手算結果與 `output/item_statistics.csv` 一致。
 
-依輸出檔，化妝品的理論標準差約252.79 g，大衣外套約247.16 g，冬天衣服約245.13 g。這些是基於設定分配的重量不確定性，不是實際旅客調查的樣本標準差。
+### Review / Test：視覺化與結果解釋
+- triangular_distribution.png：呈現各物品的三角分配機率密度。
+- weight_uncertainty.png：依理論標準差比較物品重量不確定性。
 
-已建立的分析成果：
+化妝品、大衣外套、冬天衣服的理論標準差分別約252.79、247.16、245.13 g。相較於只畫代表重量的長條圖，依標準差排序能指出哪種物品對重量不確定性可能較重要；但某物品對總重量的影響還取決於攜帶數量及重量間的相依性。此結果源於假設參數，不是旅客實測樣本的標準差。
 
-- output/item_statistics.csv
-- output/luggage_statistics.csv
-- output/shopping_statistics.csv
-- output/destination.csv
-- figures/triangular_distribution.png
-- figures/weight_uncertainty.png
+### Reflect：限制與重現性
+Analysis.R 讀取 Luggage_Data.xlsx，正式檔名為 luggage_Data.xlsx；需統一大小寫避免在部分環境讀檔失敗。建議將套件安裝與分析執行分開。
 
-另有模型比較圖、行李總重量分布、購物敏感度圖及模型一致性結果，屬組員二統計建模工作與組員一 R 分析的銜接成果，應依三人實際貢獻標示。原始 R 圖表開發對話未完整取得。
+成果：`Analysis.R`、`output/item_statistics.csv`、`output/luggage_statistics.csv`、`output/shopping_statistics.csv`、`figures/triangular_distribution.png`、`figures/weight_uncertainty.png`。本節負責基礎資料統計與視覺化；基準比較、總重量模擬、敏感度及模型一致性由組員二 B01–B07 說明。
 
-重現提醒：Analysis.R 使用 Luggage_Data.xlsx，但壓縮檔實際名為 luggage_Data.xlsx；區分大小寫的系統可能讀取失敗。建議在最終版本統一大小寫，並將 install.packages 與分析腳本分離。
+---
 
-## A07｜期末成果入口網頁（index.htm）製作
+## A07｜期末成果入口網頁 index.htm
 
-本項為組員一分工，目的為整合專題摘要、分工、展示、統計圖表、報告、PPT、影片、GitHub、AI 協作及資料來源等連結。入口網頁與 Streamlit 運算系統為不同成果。
+### Define / Plan：成果整合
+入口首頁要提供專題摘要、組員分工、系統操作、主要圖表、Word／PDF、PPT、影片與字幕、GitHub、AI 協作、資料字典及引用授權的連結。它與提供重量預測的 Streamlit 系統功能不同。
 
-本次 project.zip 未包含 index.htm 或 assets，故無法核實網頁的實際實作、AI 協作與連結測試。若成果在另一位組員電腦或另一個交件資料夾，請補入實際檔案與測試結果。
+### 設計推理與規劃
+入口首頁以靜態 HTML 連結靜態成果；Streamlit 則須執行 Python 後端，兩者分開可讓同學在後端不可用時仍閱讀報告、圖表及示範。使用相對路徑可讓 ZIP 解壓縮後仍能找到資源，而不是依賴作者 Mac 的 Desktop 路徑。此為設計規劃，尚未取得實際首頁程式。
 
-## 開發證據與待補事項
+### Review / Test：驗收規劃
+檢查相對路徑、檔案版本、連結權限、桌面及手機顯示、影片播放、程式啟動說明。此為尚未取得 index.htm 原始檔案的驗收規劃，須在取得成果後填入實際 Prompt、程式及結果。
 
-已查核：Excel 五張表、最終正常/異常測試資料及輸出、v3 到 v4 的錯誤提示修正、Skill 文件、R 分析程式及 CSV/圖表成果。
+## A08｜Prompt 品質評量與改善
 
-需核對：個人署名、實際操作者、AI 模型與原始 Prompt、完整資料來源與授權、兩次 AI Skill 啟用對話、index.htm 及其驗收紀錄。不得將事後分析說明、程式存在與人工貢獻當成同一件事。
+- 日期：2026/12/17
+- 負責組員：盧泱勻
+- 評量主題：R 資料品質驗證與 AI Agent Skill
 
-公開 GitHub 時建議排除 .Rhistory、.Rproj.user、.DS_Store、__MACOSX、__pycache__ 等開發暫存與可能含私密資訊的檔案。
+### 修改前 Prompt（比較基準）
+
+> 可以幫我用 R 檢查 Excel 資料有沒有錯嗎？
+
+### 修改後 Prompt（預定使用）
+
+> 我在做行李重量預測，想先用 R 檢查 luggage_Data.xlsx 的五張表，避免模擬時出錯。重量都是 g，我想用 subset 找出不符合 0 < Min_g ≤ Weight_g ≤ Max_g 的物品；購物重量可以為 0，並用 Mode_g 當眾數。
+>
+> 可以幫我看看這個方法對不對，再檢查必要欄位、缺失值、重複資料、氣候分類和攜帶規則嗎？我希望每一項都印出 PASS 或 FAIL，有錯就列出資料位置。
+>
+> 我想保留原檔，另用測試副本把夏天衣服的 Min_g 改成 500，正常檔應該 PASS，異常檔要找出 ID=1 並顯示 FAIL。請確認最後提示也一致，不清楚的欄位先問我，不要自行改資料。
+
+### AI 審查與人工判斷
+
+採用 OR 條件辨識任一違規資料，使用獨立測試副本保護原始資料，並透過 all(results) 確保最終提示與檢查結果一致。實際除錯過程見 A02。
+
+### 驗證結果
+
+| 測試資料 | 預期結果 | 保存的 R 執行結果 |
+|---|---|---|
+| luggage_Data.xlsx | PASS | PASS |
+| tests/luggage_error.xlsx | FAIL | FAIL，成功辨識 ID=1 |
+
+2026/12/17 另以 Python 獨立核對物品重量條件，結果與保存的 R 測試紀錄一致。完整測試證據見 A05。
+
+### 改善反思
+
+改善後的 Prompt 明確指定檢查條件、程式限制、輸出格式及測試案例，使 AI 建議更容易查核。提示詞品質並不代表程式一定正確，仍須透過實際測試驗證。
+
+本次為提示文字比較預評，兩段提示的實際提交、AI 回應及人工採納理由待補。
+
+---
+
+## AI 使用揭露與公開處理
+
+- 使用工具：ChatGPT Plus（付費訂閱）。
+- 模型版本與外部 API 使用情形：待確認。
+- 人工驗證：透過程式測試、統計手算及獨立資料核對確認 AI 建議。
+- 版本紀錄：對應程式、測試檔案及修改版本見各節；commit 與交叉審查者待補。
+- 公開處理：不公開完整學號、帳密、個人資料及私人對話。
