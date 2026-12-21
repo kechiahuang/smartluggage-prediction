@@ -1,0 +1,53 @@
+﻿檔名,用途,版本,公開或受限,相對路徑或穩定連結
+.gitignore,版本管理設定,draft,公開,.gitignore
+README.md,專案說明,draft,公開,README.md
+README.md,互動式系統與測試,draft,公開,app/README.md
+app.py,互動式系統與測試,draft,公開,app/app.py
+test_results.txt,互動式系統與測試,draft,公開,app/docs/test_results.txt
+requirements.txt,互動式系統與測試,draft,公開,app/requirements.txt
+SKILL.md,原始資料與資料驗證,draft,公開,data/luggage-validation/SKILL.md
+validate.R,原始資料與資料驗證,draft,公開,data/luggage-validation/validate.R
+luggage_Data.xlsx,原始資料與資料驗證,draft,公開,data/luggage_Data.xlsx
+project.Rproj,原始資料與資料驗證,draft,公開,data/project.Rproj
+luggage_error.xlsx,原始資料與資料驗證,draft,公開,data/tests/luggage_error.xlsx
+test01_normal.txt,原始資料與資料驗證,draft,公開,data/tests/test01_normal.txt
+test01_normal_final.txt,原始資料與資料驗證,draft,公開,data/tests/test01_normal_final.txt
+test01_normal_v2.txt,原始資料與資料驗證,draft,公開,data/tests/test01_normal_v2.txt
+test02_error.txt,原始資料與資料驗證,draft,公開,data/tests/test02_error.txt
+test02_error_final.txt,原始資料與資料驗證,draft,公開,data/tests/test02_error_final.txt
+test02_error_v2.txt,原始資料與資料驗證,draft,公開,data/tests/test02_error_v2.txt
+test02_error_v3.txt,原始資料與資料驗證,draft,公開,data/tests/test02_error_v3.txt
+test02_error_v4.txt,原始資料與資料驗證,draft,公開,data/tests/test02_error_v4.txt
+AI_member1.md,專題文件與 AI 協作紀錄,draft,公開,docs/AI_member1.md
+AI_member2.md,專題文件與 AI 協作紀錄,draft,公開,docs/AI_member2.md
+AI_member3.md,專題文件與 AI 協作紀錄,draft,公開,docs/AI_member3.md
+data_dictionary.md,專題文件與 AI 協作紀錄,draft,公開,docs/data_dictionary.md
+data_sources.md,專題文件與 AI 協作紀錄,draft,公開,docs/data_sources.md
+license_list.md,專題文件與 AI 協作紀錄,draft,公開,docs/license_list.md
+meeting_records.md,專題文件與 AI 協作紀錄,draft,公開,docs/meeting_records.md
+Ｇ31專題提案與範圍確認表_智慧行李重量預測.docx,專題文件與 AI 協作紀錄,draft,公開,docs/Ｇ31專題提案與範圍確認表_智慧行李重量預測.docx
+index.htm,專題成果首頁,draft,公開,index.htm
+Analysis.R,統計模型與分析成果,draft,公開,model/project/Analysis.R
+Simulation.py,統計模型與分析成果,draft,公開,model/project/Simulation.py
+luggage_distribution.png,統計模型與分析成果,draft,公開,model/project/figures/luggage_distribution.png
+model_comparison.png,統計模型與分析成果,draft,公開,model/project/figures/model_comparison.png
+shopping_sensitivity.png,統計模型與分析成果,draft,公開,model/project/figures/shopping_sensitivity.png
+triangular_distribution.png,統計模型與分析成果,draft,公開,model/project/figures/triangular_distribution.png
+weight_uncertainty.png,統計模型與分析成果,draft,公開,model/project/figures/weight_uncertainty.png
+model.py,統計模型與分析成果,draft,公開,model/project/model.py
+destination.csv,統計模型與分析成果,draft,公開,model/project/output/destination.csv
+item_statistics.csv,統計模型與分析成果,draft,公開,model/project/output/item_statistics.csv
+luggage_statistics.csv,統計模型與分析成果,draft,公開,model/project/output/luggage_statistics.csv
+model_validation.csv,統計模型與分析成果,draft,公開,model/project/output/model_validation.csv
+packing_result.csv,統計模型與分析成果,draft,公開,model/project/output/packing_result.csv
+packing_rules.csv,統計模型與分析成果,draft,公開,model/project/output/packing_rules.csv
+shopping_sensitivity.csv,統計模型與分析成果,draft,公開,model/project/output/shopping_sensitivity.csv
+shopping_statistics.csv,統計模型與分析成果,draft,公開,model/project/output/shopping_statistics.csv
+weight_result.csv,統計模型與分析成果,draft,公開,model/project/output/weight_result.csv
+project.Rproj,統計模型與分析成果,draft,公開,model/project/project.Rproj
+test_model.py,統計模型與分析成果,draft,公開,model/project/test_model.py
+G31_Report.docx,期末書面報告,draft,公開,report/G31_Report.docx
+G31_Report.pdf,期末書面報告,draft,公開,report/G31_Report.pdf
+README.md,成果重現說明,draft,公開,repro/README.md
+G31_Slides.pdf,期末簡報,draft,公開,slides/G31_Slides.pdf
+G31_Slides.pptx,期末簡報,draft,公開,slides/G31_Slides.pptx
