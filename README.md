@@ -36,8 +36,7 @@
 ```text
 smartluggage-prediction/
 ├── README.md
-├── G31/
-│   └── index.htm
+├──index.htm
 ├── app/
 │   ├── README.md
 │   ├── app.py
