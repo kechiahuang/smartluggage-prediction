@@ -1,8 +1,12 @@
-install.packages("readxl")
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+
+if (!requireNamespace("readxl", quietly = TRUE)) {
+  install.packages("readxl")
+}
 
 library(readxl)
 
-file <- "Luggage_Data.xlsx"
+file <- "../../data/luggage_Data.xlsx"
 
 excel_sheets(file)
 
@@ -126,13 +130,13 @@ item$Mean_g <- (item$Min_g +
                   item$Weight_g +
                   item$Max_g) / 3
 
-View(item)
+#View(item)
 
 item$Mean_g <- (item$Min_g +
                   item$Weight_g +
                   item$Max_g) / 3
 
-View(item)
+#View(item)
 
 item$Var_g2 <- (
   item$Min_g^2 +
@@ -145,7 +149,7 @@ item$Var_g2 <- (
 
 item$SD_g <- sqrt(item$Var_g2)
 
-View(item)
+#View(item)
 
 item[, c("Item", "Mean_g", "Var_g2", "SD_g")]
 
@@ -274,7 +278,7 @@ luggage$Var_g2 <- (
 # 標準差
 luggage$SD_g <- sqrt(luggage$Var_g2)
 
-View(luggage)
+#View(luggage)
 
 # 期望值
 shopping$Mean_g <- (
@@ -296,7 +300,7 @@ shopping$Var_g2 <- (
 # 標準差
 shopping$SD_g <- sqrt(shopping$Var_g2)
 
-View(shopping)
+#View(shopping)
 
 country <- "日本"
 season <- "冬天"
@@ -328,7 +332,7 @@ print(climate_column)
 
 packing$Multiplier <- packing[[climate_column]]
 
-View(packing)
+#View(packing)
 
 packing$Base_Qty <- ifelse(
   packing$Rule == "Daily", days,
@@ -340,7 +344,7 @@ packing$Base_Qty <- ifelse(
 packing$Quantity <- packing$Base_Qty *
   packing$Multiplier
 
-View(packing)
+#View(packing)
 
 packing_list <- subset(packing, Quantity > 0)
 
@@ -352,7 +356,7 @@ packing_result <- merge(
   by = "Item"
 )
 
-View(packing_result)
+#View(packing_result)
 
 packing_result$Total_Mean_g <-
   packing_result$Mean_g *
@@ -421,7 +425,7 @@ print(weight_result)
 weight_result$Remaining_kg <-
   weight_limit - weight_result$Expected_kg
 
-View(weight_result)
+#View(weight_result)
 
 packing_result$Total_Var_g2 <-
   packing_result$Quantity *
@@ -454,7 +458,7 @@ weight_result$SD_kg <- c(
   return_sd
 )
 
-View(weight_result)
+#View(weight_result)
 
 compare_data <- data.frame(
   Stage = rep(weight_result$Stage, 2),
@@ -464,7 +468,7 @@ compare_data <- data.frame(
                 weight_result$Expected_kg)
 )
 
-View(compare_data)
+#View(compare_data)
 
 p3 <- ggplot(compare_data,
              aes(x = Stage,
@@ -501,7 +505,7 @@ weight_result$Difference_kg <-
   weight_result$Expected_kg -
   weight_result$Baseline_kg
 
-View(weight_result)
+#View(weight_result)
 
 dir.create("output", showWarnings = FALSE)
 

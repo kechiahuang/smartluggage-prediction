@@ -2,7 +2,11 @@ import streamlit as st
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import sys
+from pathlib import Path
 
+MODEL_DIR = Path(__file__).resolve().parent.parent / "model" / "project"
+sys.path.insert(0, str(MODEL_DIR))
 from model import destination, luggage, shopping
 from model import get_packing_list, predict_luggage
 from io import BytesIO
