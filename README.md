@@ -30,7 +30,6 @@
 - 提供減量建議與固定重量模型、機率模型比較。
 - 以行李清單及互動圖表呈現結果。
 
-實際上線功能及各分頁以最終 Streamlit 驗收版本為準。
 
 ## 4. 專案架構
 
@@ -60,9 +59,6 @@ smartluggage-prediction/
         ├── Simulation.py
         ├── model.py
         ├── test_model.py
-        ├── app.py
-        ├── luggage_Data.xlsx
-        ├── project.Rproj
         ├── AI_usage.md
         ├── docs/
         ├── figures/
@@ -76,7 +72,6 @@ smartluggage-prediction/
 - `app/`：互動式系統、Python 相依套件及系統測試紀錄。
 - `G31/`：教師課程成果展示網頁，不是 Streamlit 程式。
 
-目前 `data/` 與 `model/project/` 有重複的 Excel、Skill 及測試資料；`app/` 與 `model/project/` 也各有網站主程式。正式發布前須核對兩份資料是否一致，確定主要資料與網站入口，不應逕自混用不同版本。
 
 ## 5. 執行環境
 
