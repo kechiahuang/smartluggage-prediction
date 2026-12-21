@@ -97,29 +97,21 @@ Smart Luggage Weight Prediction System
 
 ## 6. 安裝與執行方式
 
+完整統計分析、模型測試及環境設定請參閱[專案 README](../README.md)。
+
+以下指令請在儲存庫根目錄執行。
+
 ### 6.1 安裝 Python 套件
 
-    python -m pip install -r requirements.txt
+    python -m pip install -r app/requirements.txt
 
-### 6.2 執行 R 統計分析
+### 6.2 啟動互動式網站
 
-    Rscript -e 'options(repos = c(CRAN = "https://cloud.r-project.org")); source("Analysis.R")'
+    python -m streamlit run app/app.py
 
-### 6.3 執行 Python 模擬
+### 6.3 系統測試紀錄
 
-    python Simulation.py
-
-### 6.4 執行核心模型測試
-
-    python test_model.py
-
-### 6.5 執行自動化測試
-
-    python -m pytest test_validation.py -v
-
-### 6.6 啟動互動式網站
-
-    python -m streamlit run app.py
+請參閱[系統測試紀錄](docs/test_results.txt)。
 
 ## 7. 模型驗證
 

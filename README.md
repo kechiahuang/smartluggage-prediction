@@ -15,7 +15,7 @@
 ## 2. 成果連結
 
 - [GitHub 專題儲存庫](https://github.com/kechiahuang/smartluggage-prediction)
-- [第 31 組成果首頁原始檔](G31/index.htm)
+- [第 31 組成果首頁原始檔](index.htm)
 - [課程成果網站](https://infostat.nccu.edu.tw/StatSoft115/31/)
 - [Streamlit 互動系統](https://smart-luggage-2026.streamlit.app/)
 
@@ -35,42 +35,23 @@
 
 ```text
 smartluggage-prediction/
+├── index.htm
 ├── README.md
-├──index.htm
+├── .gitignore
 ├── app/
-│   ├── README.md
-│   ├── app.py
-│   ├── requirements.txt
-│   └── docs/
-│       └── test_results.txt
 ├── data/
-│   ├── luggage_Data.xlsx
-│   ├── project.Rproj
-│   ├── luggage-validation/
-│   │   ├── SKILL.md
-│   │   └── validate.R
-│   └── tests/
-│       ├── luggage_error.xlsx
-│       └── test01_*.txt、test02_*.txt
-└── model/
-    └── project/
-        ├── Analysis.R
-        ├── Simulation.py
-        ├── model.py
-        ├── test_model.py
-        ├── AI_usage.md
-        ├── docs/
-        ├── figures/
-        ├── output/
-        ├── skills/luggage-validation/
-        └── tests/
+├── model/
+│   └── project/
+├── docs/
+│   ├── AI_usage.md
+│   ├── AI_member1.md
+│   ├── AI_member2.md
+│   └── AI_member3.md
+├── media/
+├── report/
+├── repro/
+└── slides/
 ```
-
-- `data/`：原始資料、AI Skill 及正常／異常資料驗證紀錄。
-- `model/project/`：統計分析、蒙地卡羅模擬、核心模型及輸出成果。
-- `app/`：互動式系統、Python 相依套件及系統測試紀錄。
-- `G31/`：教師課程成果展示網頁。
-
 
 ## 5. 執行環境
 
@@ -103,10 +84,10 @@ Windows PowerShell 可用 `python -m venv .venv`，並依本機設定啟用 `.\.
 cd model/project
 ```
 
-若尚未安裝 readxl，可先執行：
+若尚未安裝 readxl 與 ggplot2，可先執行：
 
 ```bash
-Rscript -e 'install.packages("readxl", repos="https://cloud.r-project.org")'
+Rscript -e 'install.packages(c("readxl", "ggplot2"), repos="https://cloud.r-project.org")'
 ```
 
 接續執行：
@@ -121,10 +102,11 @@ python test_model.py
 
 ### 5.3 啟動 Streamlit
 
-從 `model/project/` 執行下列整合指令，使位於該目錄的模型與相對資料路徑能被網站使用：
+先返回儲存庫根目錄，再啟動 Streamlit 網站：
 
 ```bash
-PYTHONPATH="$PWD" python -m streamlit run ../../app/app.py
+cd ../..
+python -m streamlit run app/app.py
 ```
 
 瀏覽器開啟終端機顯示的本機網址；一般為 `http://localhost:8501`。停止網站可於終端機按 Ctrl+C。
@@ -132,10 +114,10 @@ PYTHONPATH="$PWD" python -m streamlit run ../../app/app.py
 
 ### 5.4 開啟成果展示首頁
 
-回到儲存庫根目錄，以瀏覽器開啟 `G31/index.htm`。macOS 可執行：
+回到儲存庫根目錄，以瀏覽器開啟 `index.htm`。macOS 可執行：
 
 ```bash
-open G31/index.htm
+open index.htm
 ```
 
 正式成果首頁及其附件須依教師規定另外上傳到課程成果伺服器。
@@ -238,10 +220,10 @@ Excel 資料庫 → R 資料驗證及理論統計量 → CSV
 
 AI 協作採用 Define → Plan → Review → Code → Test → Reflect 的流程；組員先定義問題與方法，再審核 AI 建議、檢查程式差異及獨立驗證輸出。
 
-- [AI 使用說明](model/project/docs/AI_usage.md)
-- [組員一 AI 紀錄](model/project/docs/AI_member1.md)
-- [組員二 AI 紀錄](model/project/docs/AI_member2.md)
-- [組員三 AI 紀錄](model/project/docs/AI_member3.md)
+- [AI 使用說明](docs/AI_usage.md)
+- [組員一 AI 紀錄](docs/AI_member1.md)
+- [組員二 AI 紀錄](docs/AI_member2.md)
+- [組員三 AI 紀錄](docs/AI_member3.md)
 
 
 ## 10. 組員分工
