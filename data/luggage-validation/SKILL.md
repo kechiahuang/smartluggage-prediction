@@ -103,7 +103,7 @@ Hot、Warm、Cool、Cold
 
 使用 R 語言執行資料檢查程式：
 
-Rscript skills/luggage-validation/validate.R luggage_Data.xlsx
+Rscript data/luggage-validation/validate.R data/luggage_Data.xlsx
 
 AI 應先閱讀本技能說明，再執行檢查程式，
 根據實際輸出整理檢查結果。
