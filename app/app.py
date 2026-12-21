@@ -210,6 +210,28 @@ st.markdown("""
 footer {
     visibility: hidden;
 }
+
+/* 未選取的分頁 */
+.stTabs [data-baseweb="tab"] {
+    color: #51463C !important;
+    font-weight: 600 !important;
+}
+
+/* 分頁內的文字 */
+.stTabs [data-baseweb="tab"] p {
+    color: #51463C !important;
+}
+
+/* 已選取的分頁 */
+.stTabs [aria-selected="true"] {
+    background-color: #E8DCC8 !important;
+    color: #51463C !important;
+}
+
+/* 滑鼠移至分頁 */
+.stTabs [data-baseweb="tab"]:hover {
+    background-color: #F0E9DD !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
