@@ -43,7 +43,6 @@ smartluggage-prediction/
 ├── model/
 │   └── project/
 ├── docs/
-│   ├── AI_usage.md
 │   ├── AI_member1.md
 │   ├── AI_member2.md
 │   └── AI_member3.md
@@ -220,7 +219,6 @@ Excel 資料庫 → R 資料驗證及理論統計量 → CSV
 
 AI 協作採用 Define → Plan → Review → Code → Test → Reflect 的流程；組員先定義問題與方法，再審核 AI 建議、檢查程式差異及獨立驗證輸出。
 
-- [AI 使用說明](docs/AI_usage.md)
 - [組員一 AI 紀錄](docs/AI_member1.md)
 - [組員二 AI 紀錄](docs/AI_member2.md)
 - [組員三 AI 紀錄](docs/AI_member3.md)
