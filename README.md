@@ -16,8 +16,8 @@
 
 - [GitHub 專題儲存庫](https://github.com/kechiahuang/smartluggage-prediction)
 - [第 31 組成果首頁原始檔](G31/index.htm)
-- [課程成果網站](https://infostat.nccu.edu.tw/StatSoft115/31/)（須完成教師伺服器上傳）
-- [Streamlit 互動系統](https://smart-luggage-2026.streamlit.app/)（開發報告記載的網址，最終部署版本須核對）
+- [課程成果網站](https://infostat.nccu.edu.tw/StatSoft115/31/)
+- [Streamlit 互動系統](https://smart-luggage-2026.streamlit.app/)
 
 ## 3. 系統功能
 
@@ -226,8 +226,7 @@ Excel 資料庫 → R 資料驗證及理論統計量 → CSV
 - [異常資料測試紀錄](data/tests/test02_error_final.txt)
 - [異常工作簿](data/tests/luggage_error.xlsx)
 
-依 SKILL.md 所載方法執行驗證腳本，分別檢查原始 Excel 及異常測試副本。正常資料預期 PASS；異常案例將夏天衣服 Min_g 改為 500 g，預期辨識異常且不得回報全部通過。保留正常與異常紀錄，切勿覆寫原始資料。
-
+依 SKILL.md 所載方法執行驗證腳本，分別檢查原始 Excel 及異常測試副本。正常資料預期 PASS；異常案例將夏天衣服 Min_g 改為 500 g，預期辨識異常且不得回報全部通過。
 ### 8.3 Python 與網站測試
 
 - [模型基本執行測試](model/project/test_model.py)
