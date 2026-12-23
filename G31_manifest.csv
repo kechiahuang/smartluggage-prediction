@@ -60,3 +60,4 @@ renv.lock,R 套件版本鎖定,draft,公開,renv.lock
 cross_validation.md,交叉驗收摘要,draft,公開,repro/cross_validation.md
 sessionInfo.txt,R 執行環境紀錄,draft,公開,repro/sessionInfo.txt
 成果展示影片,成果展示影片（Google Drive）,draft,公開,https://drive.google.com/file/d/16aWl7q1U33_nBEhoFRygwcKiUp4_B8sS/view?usp=sharing
+full_reproduction_20261224.md,R與Python完整重跑驗收紀錄,draft,公開,repro/full_reproduction_20261224.md
