@@ -1,7 +1,7 @@
 # 組員三｜AI 協作與開發日誌：互動式系統與軟體工程
 
 專題：智慧行李重量預測系統與超重風險分析  
-組別：第四組  
+組別：第三十一組  
 負責組員：黃可嘉  
 使用工具：ChatGPT、Python、Streamlit、NumPy、pandas、Matplotlib、openpyxl、pytest、GitHub、Streamlit Community Cloud  
 AI 使用方案：ChatGPT（免費方案）
