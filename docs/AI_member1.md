@@ -1,7 +1,7 @@
 # 組員一｜AI 協作與開發日誌：資料工程與 AI Agent
 
 專題：智慧行李重量預測系統與超重風險分析
-組別：第四組
+組別：第三十一組
 負責組員：盧泱勻
 使用工具：ChatGPT、Excel、RStudio、R、ggplot2
 AI 使用方案：ChatGPT Plus（付費訂閱）
