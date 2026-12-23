@@ -51,3 +51,12 @@ G31_Report.pdf,期末書面報告,draft,公開,report/G31_Report.pdf
 README.md,成果重現說明,draft,公開,repro/README.md
 G31_Slides.pdf,期末簡報,draft,公開,slides/G31_Slides.pdf
 G31_Slides.pptx,期末簡報,draft,公開,slides/G31_Slides.pptx
+config.toml,Streamlit 系統設定,draft,公開,.streamlit/config.toml
+G31_manifest.csv,成果檔案清冊,draft,公開,G31_manifest.csv
+data_cross_validation_20261222.md,資料交叉驗收紀錄,draft,公開,docs/data_cross_validation_20261222.md
+python_cross_validation_20261222.md,Python 交叉驗收紀錄,draft,公開,docs/python_cross_validation_20261222.md
+G31_Subtitles.srt,成果影片字幕,draft,公開,media/G31_Subtitles.srt
+renv.lock,R 套件版本鎖定,draft,公開,renv.lock
+cross_validation.md,交叉驗收摘要,draft,公開,repro/cross_validation.md
+sessionInfo.txt,R 執行環境紀錄,draft,公開,repro/sessionInfo.txt
+成果展示影片,成果展示影片（Google Drive）,draft,公開,https://drive.google.com/file/d/16aWl7q1U33_nBEhoFRygwcKiUp4_B8sS/view?usp=sharing
