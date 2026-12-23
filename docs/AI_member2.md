@@ -1,7 +1,7 @@
 # 組員二｜AI 協作與開發日誌：統計建模與模擬分析
 
 專題：智慧行李重量預測系統與超重風險分析
-組別：第四組
+組別：第三十一組
 負責組員：陳星妤
 使用工具：ChatGPT、R、Python、NumPy、pandas、Matplotlib
 AI 使用方案：ChatGPT Plus（付費訂閱）
